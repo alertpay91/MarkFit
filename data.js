@@ -154,3 +154,78 @@ const RULES = [
 ];
 
 const FOOD = { kcal: 2400, week: 17500, prot: '190–220', fat: '80–90' };
+
+// ---------- Jelovnik (5 dana) ----------
+// Namirnice: na 100 g → [naziv, kcal, protein, masti, ugljeni hidrati (bez vlakana), kategorija]
+const F = {
+  jaje: ['Jaja', 143, 12.6, 9.5, 0.7, 'mlečni'], belance: ['Tečno belance (tetrapak) ili belanca', 52, 11, 0.2, 0.7, 'mlečni'],
+  skyr: ['Skyr / proteinski jogurt (natur)', 63, 11, 0.2, 4, 'mlečni'], cottage: ['Cottage / zrnasti sir', 98, 11, 4.3, 3.4, 'mlečni'],
+  mleko: ['Mleko 1,5%', 46, 3.4, 1.5, 4.8, 'mlečni'], kackavalj: ['Kačkavalj', 350, 25, 27, 1, 'mlečni'],
+  sir: ['Beli kravlji sir', 260, 15, 21, 2, 'mlečni'], pavlaka: ['Kisela pavlaka 12%', 136, 3, 12, 4, 'mlečni'],
+  piletina: ['Pileći file', 110, 23, 1.5, 0, 'meso'], prsanarezak: ['Pileća prsa (narezak)', 105, 20, 2, 2, 'meso'],
+  junece: ['Juneće mleveno (posno)', 176, 20, 10, 0, 'meso'], junecibut: ['Juneći but (za gulaš)', 135, 22, 5, 0, 'meso'],
+  svinjskifile: ['Svinjski file (posni)', 143, 21, 6, 0, 'meso'],
+  losos: ['Losos (file)', 208, 20, 13.4, 0, 'riba'], oslic: ['Oslić file (smrznut)', 86, 17.5, 1.5, 0, 'riba'],
+  tuna: ['Tuna u sopstvenom soku (ocedjena)', 116, 26, 1, 0, 'riba'],
+  ovas: ['Ovsene pahuljice', 372, 13.5, 7, 58, 'žitarice'], pirinac: ['Pirinač', 360, 7, 0.6, 79, 'žitarice'],
+  testenina: ['Testenina', 360, 12.5, 1.5, 72, 'žitarice'], hleb: ['Integralni hleb', 250, 11, 3.5, 40, 'žitarice'],
+  tortilja: ['Tortilja (pšenična, velika)', 310, 8.5, 7.5, 50, 'žitarice'],
+  krompir: ['Krompir', 77, 2, 0.1, 15.5, 'povrće'], banana: ['Banana', 89, 1.1, 0.3, 20, 'povrće'],
+  jabuka: ['Jabuka', 52, 0.3, 0.2, 11.4, 'povrće'], maline: ['Maline/šumsko voće (smrznuto)', 52, 1.2, 0.7, 6, 'povrće'],
+  povrce: ['Smrznuta mešavina povrća', 60, 3, 0.5, 9, 'povrće'], brokoli: ['Brokoli (može smrznut)', 34, 2.8, 0.4, 4, 'povrće'],
+  paradajz: ['Paradajz', 18, 0.9, 0.2, 2.7, 'povrće'], krastavac: ['Krastavac', 15, 0.7, 0.1, 3.1, 'povrće'],
+  salata: ['Zelena salata', 15, 1.4, 0.2, 1.6, 'povrće'], kupus: ['Kupus', 25, 1.3, 0.1, 3.3, 'povrće'],
+  paprika: ['Paprika', 20, 0.9, 0.2, 2.9, 'povrće'], tikvica: ['Tikvica', 17, 1.2, 0.3, 2.1, 'povrće'],
+  luk: ['Crni luk', 40, 1.1, 0.1, 7.6, 'povrće'], pelat: ['Paradajz pelat / pasirani paradajz', 32, 1.6, 0.2, 5.5, 'ostalo'],
+  pasulj: ['Crveni pasulj (konzerva, ocedjen)', 100, 7, 0.5, 12, 'ostalo'], kukuruz: ['Kukuruz šećerac (konzerva)', 80, 2.5, 1.2, 14, 'ostalo'],
+  orasi: ['Orasi', 654, 15, 65, 7, 'ostalo'],
+  ulje: ['Maslinovo ulje', 884, 0, 100, 0, 'ostalo'], kikiriki: ['Kikiriki puter', 588, 25, 50, 14, 'ostalo'],
+  med: ['Med', 304, 0.3, 0, 82, 'ostalo'], ajvar: ['Ajvar', 110, 1.5, 8, 7, 'ostalo'], soja: ['Soja sos', 53, 8, 0, 5, 'ostalo'],
+};
+const MENU = [
+  { name: 'Dan 1', meals: [
+    { t: 'Doručak', n: 'Ovsena kaša sa skyrom i bananom', p: 'Ovas skuvaj u mleku 3–4 min (ili 2 min u mikrotalasnoj). Skloni sa ringle, umešaj skyr, gore banana i kikiriki puter.', i: [['ovas', 60], ['mleko', 200, '1 šolja'], ['skyr', 150], ['banana', 50, 'pola banane'], ['kikiriki', 20, '1 kašika']] },
+    { t: 'Užina', n: 'Cottage sir sa hlebom i povrćem', p: 'Bez kuvanja. Malo soli i bibera na sir.', i: [['cottage', 200, '1 čašica'], ['hleb', 30, '1 tanka kriška'], ['paradajz', 100]] },
+    { t: 'Ručak', n: 'Piletina sa pirinčem i povrćem iz tiganja', p: 'Pirinač skuvaj (može za 2 dana odjednom). Piletinu iseci na kockice, prži na ulju 6–7 min, dodaj smrznuto povrće još 5 min, na kraju soja sos. Gotovo za 20 min.', i: [['piletina', 250, 'sirovo'], ['pirinac', 60, 'sirovo'], ['povrce', 200], ['ulje', 15, '1,5 kašika'], ['soja', 15, '1 kašika']] },
+    { t: 'Užina', n: 'Skyr sa šumskim voćem', p: 'Smrznuto voće ostavi 10 min da se otopi ili ga zagrej 1 min u mikrotalasnoj.', i: [['skyr', 200], ['maline', 100], ['orasi', 15, '3–4 polutke']] },
+    { t: 'Večera', n: 'Burito sa junetinom i pasuljem', p: 'Meso prži 8 min (so, biber, aleva, kim ili začin za tako). Dodaj ocedjen pasulj na 2 min. Na tortilju stavi meso, paradajz, salatu i pavlaku, pa uvij.', i: [['tortilja', 60, '1 velika'], ['junece', 150], ['pasulj', 60], ['paradajz', 80], ['pavlaka', 30, '1 kašika'], ['salata', 30]] },
+  ] },
+  { name: 'Dan 2', meals: [
+    { t: 'Doručak', n: 'Omlet sa kačkavaljem i hlebom', p: 'Jaja i belanca umuti, so, na ulje u tiganj, pa gore narendaj kačkavalj. 5 minuta.', i: [['jaje', 165, '3 jajeta'], ['belance', 100], ['kackavalj', 20], ['ulje', 5, '1 kašičica'], ['hleb', 70, '2 tanke kriške'], ['paradajz', 100]] },
+    { t: 'Užina', n: 'Skyr sa bananom i orasima', p: 'Iseci bananu u skyr, gore izlomljeni orasi.', i: [['skyr', 200], ['banana', 100], ['orasi', 15]] },
+    { t: 'Ručak', n: 'Piletina iz rerne sa pečenim krompirom i kupus salatom', p: 'Krompir na kriške, malo ulja, so i ruzmarin. Piletina pored, začinjena (so, biber, aleva, beli luk). Rerna 200°C, 35–40 min, piletinu izvadi posle 25 min.', i: [['piletina', 250], ['krompir', 250], ['ulje', 10], ['kupus', 150], ['ulje', 5, 'za salatu']] },
+    { t: 'Užina', n: 'Tuna sendvič', p: 'Ocedi tunu, malo limuna i bibera, na hleb sa krastavcem.', i: [['tuna', 120, '1 konzerva'], ['hleb', 60], ['krastavac', 80]] },
+    { t: 'Večera', n: 'Losos sa pirinčem i brokolijem', p: 'Losos i brokoli na papir za pečenje, so, limun, 200°C 15–18 min. Pirinač od juče ili skuvaj.', i: [['losos', 150], ['pirinac', 50], ['brokoli', 200]] },
+  ] },
+  { name: 'Dan 3', meals: [
+    { t: 'Doručak', n: 'Ovsena kaša sa jabukom i cimetom', p: 'Kao kaša od prvog dana, samo sa narendanom jabukom i cimetom, gore orasi.', i: [['ovas', 70], ['mleko', 150], ['skyr', 150], ['jabuka', 150, '1 jabuka'], ['orasi', 15]] },
+    { t: 'Užina', n: 'Kuvana jaja sa hlebom', p: 'Jaja kuvaj 9 min. Može da se skuva 6 komada odjednom za 3 dana.', i: [['jaje', 110, '2 jajeta'], ['hleb', 50], ['krastavac', 100]] },
+    { t: 'Ručak', n: 'Juneći gulaš sa testeninom', p: 'Luk prodinstaj na ulju, dodaj meso na kockice, so, biber i aleva. Prži 5 min, pa pelat i čaša vode. Kuvaj poklopljeno 60–80 min (ekspres lonac 25 min). Napravi duplu porciju za sutra.', i: [['junecibut', 220], ['luk', 80], ['pelat', 150], ['ulje', 10], ['testenina', 70, 'sirovo']] },
+    { t: 'Užina', n: 'Cottage sir sa voćem', p: 'Bez kuvanja.', i: [['cottage', 200], ['maline', 80]] },
+    { t: 'Večera', n: 'Velika salata sa piletinom', p: 'Piletina na grill tiganju 5 min po strani (ili ostatak od ručka), iseci preko salate. Preliv: ulje, limun, so.', i: [['piletina', 200], ['salata', 100], ['paradajz', 100], ['krastavac', 100], ['kukuruz', 50], ['ulje', 15], ['hleb', 50]] },
+  ] },
+  { name: 'Dan 4', meals: [
+    { t: 'Doručak', n: 'Sendviči sa pilećim prsima i sirom', p: 'Bez kuvanja, 3 minuta.', i: [['hleb', 90, '3 kriške'], ['prsanarezak', 100], ['sir', 40], ['paradajz', 100]] },
+    { t: 'Užina', n: 'Skyr sa bananom i orasima', p: 'Iseci bananu u skyr, gore izlomljeni orasi.', i: [['skyr', 200], ['banana', 100], ['orasi', 20]] },
+    { t: 'Ručak', n: 'Oslić iz rerne sa krompirom i povrćem', p: 'Krompir na kockice i smrznuto povrće na pleh sa uljem i solju, rerna 200°C 20 min. Dodaj oslić (so, limun, peršun), još 15–18 min.', i: [['oslic', 300], ['krompir', 250], ['povrce', 200], ['ulje', 15]] },
+    { t: 'Užina', n: 'Salata od tune, pasulja i kukuruza', p: 'Sve ocedi i promešaj, malo soli, bibera i limuna. 3 minuta.', i: [['tuna', 120], ['pasulj', 60], ['kukuruz', 50], ['paradajz', 80]] },
+    { t: 'Večera', n: 'Svinjski file sa grilovanim povrćem', p: 'File iseci na medaljone, so i biber, grill tiganj 3–4 min po strani. Povrće na kolutove u isti tiganj.', i: [['svinjskifile', 200], ['tikvica', 200], ['paprika', 100], ['ulje', 15], ['hleb', 60]] },
+  ] },
+  { name: 'Dan 5', meals: [
+    { t: 'Doručak', n: 'Proteinske palačinke od ovsa', p: 'Ovas, belanca, jaje i pola banane izblendaj. Peci male palačinke na suvom teflonu. Preliv: skyr, ostatak banane, kikiriki puter.', i: [['ovas', 60], ['belance', 150], ['jaje', 55, '1 jaje'], ['banana', 100], ['skyr', 100, 'preliv'], ['kikiriki', 15, 'preliv']] },
+    { t: 'Užina', n: 'Kuvana jaja i povrće', p: 'Jaja skuvana unapred.', i: [['jaje', 110, '2 jajeta'], ['krastavac', 100], ['paprika', 80]] },
+    { t: 'Ručak', n: 'Testenina bolonjeze', p: 'Luk i meso prži 8 min, dodaj pelat, so, biber, origano, kuvaj 15 min. Testenina po uputstvu. Gore kačkavalj.', i: [['testenina', 100], ['junece', 150], ['pelat', 200], ['luk', 50], ['ulje', 10], ['kackavalj', 15, 'narendan']] },
+    { t: 'Užina', n: 'Cottage sir sa voćem', p: 'Bez kuvanja.', i: [['cottage', 200], ['maline', 80]] },
+    { t: 'Večera', n: 'Piletina sa ajvarom i kupus salatom', p: 'Piletina na grill tiganju ili u rerni (može ostatak), uz ajvar, kupus salatu i hleb.', i: [['piletina', 250], ['ajvar', 40], ['kupus', 150], ['ulje', 5], ['hleb', 60]] },
+  ] },
+];
+const CATS = { meso: '🥩 Meso', riba: '🐟 Riba', mlečni: '🥚 Jaja i mlečni', žitarice: '🍞 Hleb i žitarice', povrće: '🥦 Povrće i voće', ostalo: '🫙 Ostalo' };
+
+const MEALTIPS = [
+  ['🎯 Cilj', 'Oko 2.400 kcal dnevno, 17.500 nedeljno (od trenera). Svaki dan jelovnika ima 2.380–2.460 kcal, proteini 190–215 g, masti 80–85 g.'],
+  ['🍳 Kuvaj unapred', 'Nedeljom (ili dan ranije): ispeci 1 kg piletine, skuvaj pirinač za 2 dana, skuvaj 6 jaja. Gulaš i bolonjeze se prave duplo, pola za sutra. Tako je svaki dan 10–15 min posla.'],
+  ['🔁 Zamene', 'Piletina ↔ ćuretina. Oslić ↔ pastrmka, skuša. Junetina ↔ svinjski file. Pirinač ↔ krompir ↔ testenina (60 g pirinča = 270 g krompira = 60 g testenine). Skyr ↔ cottage sir ↔ proteinski puding. Obroci mogu da se menjaju između dana.'],
+  ['⚖️ Merenje', 'Meso, pirinač i testenina se mere SIROVI. Prvu nedelju koristi kuhinjsku vagu, posle ide od oka.'],
+  ['🍺 Izlasci', 'Ako znaš da ide pivo ili roštilj, preko dana jedi lakše (izbaci hleb i užinu sa voćem). Bitna je nedelja (17.500), ne svaki dan posebno.'],
+  ['💧 Voda', '3 litra dnevno, više na dan treninga. Kafa bez šećera.'],
+];

@@ -18,7 +18,7 @@ const parseTime = t => { t = String(t || '').trim().replace(',', '.'); if (!t) r
 let S;
 function load() {
   try { S = JSON.parse(localStorage.getItem(K)); } catch (e) { S = null; }
-  S = Object.assign({ v: 1, sessions: [], active: null, body: [], food: {}, plan: {}, notes: {}, set: { rest: 90, sound: false } }, S || {});
+  S = Object.assign({ v: 1, sessions: [], active: null, body: [], food: {}, plan: {}, notes: {}, eat: {}, mday: {}, shop: {}, set: { rest: 90, sound: false } }, S || {});
 }
 function save() {
   try { localStorage.setItem(K, JSON.stringify(S)); }
@@ -27,7 +27,7 @@ function save() {
 load();
 if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
 
-let tab = 'train', editId = null, progEx = null, repWeek = dkey(monday(new Date()));
+let tab = 'train', editId = null, progEx = null, repWeek = dkey(monday(new Date())), shopX = 1;
 
 function toast(t) { const el = $('#toast'); el.textContent = t; el.style.display = 'block'; clearTimeout(toast.t); toast.t = setTimeout(() => el.style.display = 'none', 2200); }
 
@@ -60,7 +60,7 @@ function render() {
   document.querySelectorAll('#nav button').forEach(b => b.classList.toggle('on', b.dataset.t === tab));
   const app = $('#app');
   app.innerHTML = tab === 'train' ? (cur() ? vWorkout(cur()) : vDays())
-    : tab === 'prog' ? vProg() : tab === 'body' ? vBody() : vRep();
+    : tab === 'prog' ? vProg() : tab === 'body' ? vBody() : tab === 'food' ? vFood() : vRep();
   tick();
 }
 
@@ -208,8 +208,56 @@ function vBody() {
     <div class="g3" style="margin-top:8px"><div><label class="f">Dan</label><input type="date" id="fd" value="${today}" data-f="fd"></div><div><label class="f">kcal</label><input id="fk" inputmode="numeric" value="${esc(ft.kcal || '')}"></div><div><label class="f">protein g</label><input id="fp" inputmode="numeric" value="${esc(ft.prot || '')}"></div></div>
     <button class="btn pri big" style="margin-top:10px" data-a="fsave">Sačuvaj dan</button>
     <table style="margin-top:10px"><tr><th>Dan</th><th>kcal</th><th>protein</th></tr>${[0, 1, 2, 3, 4, 5, 6].map(i => { const k = dkey(addDays(wk, i)), f = S.food[k] || {}; return `<tr><td>${fmtD(addDays(wk, i))}</td><td>${f.kcal || '–'}</td><td>${f.prot ? f.prot + ' g' : '–'}</td></tr>`; }).join('')}</table>
-    <p class="xs mut">Kalorije računaj u aplikaciji po želji (ili ChatGPT/Claude) pa ovde upiši ukupno za dan.</p></div>`;
+    <p class="xs mut">Ako jedeš po Jelovniku, čekirani obroci se ovde upisuju sami. Ako jedeš nešto drugo, upiši ukupno za dan (ručni upis ima prednost).</p></div>`;
   return h;
+}
+
+
+// ---------- jelovnik ----------
+const R0 = v => Math.round(v);
+function mealNut(m) { const t = [0, 0, 0, 0]; for (const [id, g] of m.i) for (let j = 0; j < 4; j++) t[j] += F[id][j + 1] * g / 100; return t; }
+function dayNut(d) { const t = [0, 0, 0, 0]; for (const m of d.meals) mealNut(m).forEach((v, j) => t[j] += v); return t; }
+function menuDayFor(k) { if (S.mday[k] != null) return S.mday[k]; const n = Math.floor(fromKey(k) / 864e5); return ((n % MENU.length) + MENU.length) % MENU.length; }
+function syncFood(k) {
+  // pojedeni obroci iz jelovnika se sami upisuju u dnevni unos (osim ako je dan upisan ručno)
+  const f = S.food[k]; if (f && !f.src) return;
+  const D = MENU[menuDayFor(k)], l = S.eat[k] || [];
+  if (!l.length) { delete S.food[k]; return; }
+  const t = [0, 0]; for (const i of l) { const n = mealNut(D.meals[i]); t[0] += n[0]; t[1] += n[1]; }
+  S.food[k] = { kcal: R0(t[0]), prot: R0(t[1]), src: 'menu' };
+}
+function vFood() {
+  const k = dkey(new Date()), di = menuDayFor(k), D = MENU[di], tot = dayNut(D), eaten = S.eat[k] || [];
+  let h = `<div class="seg" role="tablist">${MENU.map((m, i) => `<button role="tab" aria-selected="${i === di}" class="${i === di ? 'on' : ''}" data-a="mday" data-i="${i}">${m.name.replace('Dan ', '')}</button>`).join('')}</div>
+    <p class="xs mut" style="margin:6px 2px 10px">Jelovnik se vrti: dani 1–5, pa opet od početka. Danas: <b>${D.name}</b> (${R0(tot[0])} kcal · protein ${R0(tot[1])} g · masti ${R0(tot[2])} g · UH ${R0(tot[3])} g). Čekirani obroci se sami upisuju u nedeljni unos.</p>`;
+  const done = [0, 0, 0, 0];
+  D.meals.forEach((m, i) => {
+    const n = mealNut(m), on = eaten.includes(i);
+    if (on) n.forEach((v, j) => done[j] += v);
+    h += `<div class="card meal ${on ? 'done' : ''}"><div class="row"><div class="grow"><div class="xs mut up">${m.t}</div><h3>${esc(m.n)}</h3></div>
+      <button class="ok ${on ? 'on' : ''}" data-a="eat" data-i="${i}" aria-label="Pojeo ${esc(m.n)}" aria-pressed="${on}">✓</button></div>
+      <div class="nut"><b>${R0(n[0])} kcal</b><span>P ${R0(n[1])} g</span><span>M ${R0(n[2])} g</span><span>UH ${R0(n[3])} g</span></div>
+      <ul class="ing">${m.i.map(([id, g, txt]) => `<li><span>${esc(F[id][0])}${txt ? ` <span class="mut">· ${esc(txt)}</span>` : ''}</span><b>${g} g</b></li>`).join('')}</ul>
+      ${m.p ? `<p class="sm mut" style="margin:8px 0 0">${esc(m.p)}</p>` : ''}</div>`;
+  });
+  h += `<div class="card"><div class="row sm"><div class="grow">Danas pojedeno</div><b>${R0(done[0])} / ${R0(tot[0])} kcal</b></div>
+    <div class="bar"><i style="width:${Math.min(100, done[0] / tot[0] * 100)}%"></i></div><div class="xs mut">protein ${R0(done[1])} / ${R0(tot[1])} g</div></div>
+    <button class="btn pri big" data-a="shop">🛒 Spisak za kupovinu</button>
+    <h2>Saveti</h2>${MEALTIPS.map(([t, x]) => `<details class="card det"><summary><b>${t}</b></summary><p class="sm">${esc(x)}</p></details>`).join('')}`;
+  return h;
+}
+function vShop() {
+  const tot = {};
+  for (const d of MENU) for (const m of d.meals) for (const [id, g] of m.i) tot[id] = (tot[id] || 0) + g * shopX;
+  const nice = (id, g) => id === 'jaje' ? Math.ceil(g / 55) + ' kom' : g >= 1000 ? fmtN(Math.round(g / 100) / 10) + ' kg' : (Math.ceil(g / 10) * 10) + ' g';
+  let h = `<div class="row"><h2 class="grow" style="margin:0">🛒 Spisak za kupovinu</h2><button class="icon" data-a="close" aria-label="Zatvori">✕</button></div>
+    <div class="seg" style="margin:10px 0">${[1, 2].map(x => `<button class="${shopX === x ? 'on' : ''}" data-a="shopx" data-i="${x}">${x * MENU.length} dana</button>`).join('')}</div>`;
+  for (const [c, cn] of Object.entries(CATS)) {
+    const ids = Object.keys(tot).filter(id => F[id][5] === c);
+    if (!ids.length) continue;
+    h += `<h3 style="margin:14px 0 4px">${cn}</h3><ul class="shop">${ids.map(id => `<li class="${S.shop[id] ? 'got' : ''}" data-a="got" data-e="${id}"><span class="box">${S.shop[id] ? '✓' : ''}</span><span class="grow">${esc(F[id][0])}</span><b>${nice(id, tot[id])}</b></li>`).join('')}</ul>`;
+  }
+  return h + `<p class="xs mut">Količine su zaokružene naviše. Plus so, biber, aleva, beli luk, cimet, limun, začin za tako.</p><button class="btn big" data-a="shopclr">Očisti čekirano</button>`;
 }
 
 function report(wk) {
@@ -342,6 +390,16 @@ document.addEventListener('click', e => {
       if (k == null && p == null) delete S.food[d]; else S.food[d] = { kcal: k == null ? '' : Math.round(k), prot: p == null ? '' : Math.round(p) };
       save(); render(); toast('Sačuvano'); break;
     }
+    case 'mday': { const k = dkey(new Date()); if (menuDayFor(k) !== +t.dataset.i) { S.mday[k] = +t.dataset.i; S.eat[k] = []; syncFood(k); save(); render(); } break; }
+    case 'eat': {
+      const k = dkey(new Date()), i = +t.dataset.i, l = S.eat[k] = S.eat[k] || [];
+      const p = l.indexOf(i); if (p >= 0) l.splice(p, 1); else { l.push(i); if (l.length === MENU[menuDayFor(k)].meals.length) toast('Ceo dan po planu 💪'); }
+      S.mday[k] = menuDayFor(k); syncFood(k); save(); const y = scrollY; render(); scrollTo(0, y); break;
+    }
+    case 'shop': openModal(vShop()); break;
+    case 'shopx': shopX = +t.dataset.i; $('#sheet').innerHTML = vShop(); break;
+    case 'got': { S.shop[id] = !S.shop[id]; save(); const y = $('#sheet').scrollTop; $('#sheet').innerHTML = vShop(); $('#sheet').scrollTop = y; break; }
+    case 'shopclr': S.shop = {}; save(); $('#sheet').innerHTML = vShop(); break;
     case 'wk': repWeek = dkey(addDays(fromKey(repWeek), +t.dataset.n)); render(); break;
     case 'copy': copyText(report(repWeek)); break;
     case 'share': {

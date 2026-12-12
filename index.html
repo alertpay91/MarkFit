@@ -110,6 +110,17 @@ pre.rep{white-space:pre-wrap;font:14px/1.45 ui-monospace,Consolas,monospace;back
 .hist li{cursor:pointer}
 .g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.seg{display:flex;background:var(--card2);border-radius:12px;padding:3px;gap:3px}
+.seg button{flex:1;border:0;background:none;padding:9px 4px;border-radius:9px;color:var(--mut);font-weight:600}
+.seg button.on{background:var(--card);color:var(--tx);box-shadow:0 1px 3px #0003}
+.meal.done{opacity:.7}.meal h3{margin-top:1px}.up{text-transform:uppercase;letter-spacing:.06em}.meal .ok{width:48px;flex:none}
+.nut{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;color:var(--mut);margin:8px 0 4px}.nut b{color:var(--acc2)}
+.ing{list-style:none;margin:6px 0 0;padding:0}.ing li{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-top:1px solid var(--line);font-size:14px}.ing li b{font-weight:600;white-space:nowrap}
+.shop{list-style:none;margin:0;padding:0}.shop li{display:flex;align-items:center;gap:10px;padding:10px 2px;border-top:1px solid var(--line);cursor:pointer}
+.shop .box{width:22px;height:22px;border-radius:6px;border:2px solid var(--line);display:grid;place-items:center;font-size:14px;color:#fff;flex:none}
+.shop li.got{color:var(--mut);text-decoration:line-through}.shop li.got .box{background:var(--ok);border-color:var(--ok)}
+details.det{padding:12px 14px}details.det summary{cursor:pointer}details.det p{margin:8px 0 0}
+button:focus-visible,summary:focus-visible{outline:2px solid var(--acc2);outline-offset:2px}
 </style>
 </head>
 <body>
@@ -119,7 +130,8 @@ pre.rep{white-space:pre-wrap;font:14px/1.45 ui-monospace,Consolas,monospace;back
 <nav id="nav">
   <button data-a="tab" data-t="train"><b>🏋</b>Trening</button>
   <button data-a="tab" data-t="prog"><b>📈</b>Napredak</button>
-  <button data-a="tab" data-t="body"><b>⚖</b>Telo i hrana</button>
+  <button data-a="tab" data-t="food"><b>🍽</b>Jelovnik</button>
+  <button data-a="tab" data-t="body"><b>⚖</b>Telo i unos</button>
   <button data-a="tab" data-t="rep"><b>📝</b>Izveštaj</button>
 </nav>
 <div id="modal"><div class="sheet" id="sheet"></div></div>
