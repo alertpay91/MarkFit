@@ -214,6 +214,10 @@ function vBody() {
 
 
 // ---------- jelovnik ----------
+// YouTube pretraga za recept (m.q = posebna pretraga, inače naziv jela + "recept")
+function vidQ(m) { return encodeURIComponent(m.q || m.n.replace(/\s*\(.*?\)\s*/g, ' ').trim() + ' recept'); }
+const vidBtn = m => `<a class="vbtn" href="https://www.youtube.com/results?search_query=${vidQ(m)}" target="_blank" rel="noopener">▶ Video recept</a>`;
+
 const R0 = v => Math.round(v);
 function mealNut(m) { const t = [0, 0, 0, 0]; for (const [id, g] of m.i) for (let j = 0; j < 4; j++) t[j] += F[id][j + 1] * g / 100; return t; }
 function dayNut(d) { const t = [0, 0, 0, 0]; for (const m of d.meals) mealNut(m).forEach((v, j) => t[j] += v); return t; }
@@ -238,7 +242,7 @@ function vFood() {
       <button class="ok ${on ? 'on' : ''}" data-a="eat" data-i="${i}" aria-label="Pojeo ${esc(m.n)}" aria-pressed="${on}">✓</button></div>
       <div class="nut"><b>${R0(n[0])} kcal</b><span>P ${R0(n[1])} g</span><span>M ${R0(n[2])} g</span><span>UH ${R0(n[3])} g</span></div>
       <ul class="ing">${m.i.map(([id, g, txt]) => `<li><span>${esc(F[id][0])}${txt ? ` <span class="mut">· ${esc(txt)}</span>` : ''}</span><b>${g} g</b></li>`).join('')}</ul>
-      ${m.p ? `<p class="sm mut" style="margin:8px 0 0">${esc(m.p)}</p>` : ''}</div>`;
+      ${m.p ? `<p class="sm mut" style="margin:8px 0 0">${esc(m.p)}</p>${vidBtn(m)}` : ''}</div>`;
   });
   h += `<div class="card"><div class="row sm"><div class="grow">Danas pojedeno</div><b>${R0(done[0])} / ${R0(tot[0])} kcal</b></div>
     <div class="bar"><i style="width:${Math.min(100, done[0] / tot[0] * 100)}%"></i></div><div class="xs mut">protein ${R0(done[1])} / ${R0(tot[1])} g</div></div>

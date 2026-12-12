@@ -186,9 +186,9 @@ const MENU = [
   { name: 'Dan 1', meals: [
     { t: 'Doručak', n: 'Ovsena kaša sa skyrom i bananom', p: 'Ovas skuvaj u mleku 3–4 min (ili 2 min u mikrotalasnoj). Skloni sa ringle, umešaj skyr, gore banana i kikiriki puter.', i: [['ovas', 60], ['mleko', 200, '1 šolja'], ['skyr', 150], ['banana', 50, 'pola banane'], ['kikiriki', 20, '1 kašika']] },
     { t: 'Užina', n: 'Cottage sir sa hlebom i povrćem', p: 'Bez kuvanja. Malo soli i bibera na sir.', i: [['cottage', 200, '1 čašica'], ['hleb', 30, '1 tanka kriška'], ['paradajz', 100]] },
-    { t: 'Ručak', n: 'Piletina sa pirinčem i povrćem iz tiganja', p: 'Pirinač skuvaj (može za 2 dana odjednom). Piletinu iseci na kockice, prži na ulju 6–7 min, dodaj smrznuto povrće još 5 min, na kraju soja sos. Gotovo za 20 min.', i: [['piletina', 250, 'sirovo'], ['pirinac', 60, 'sirovo'], ['povrce', 200], ['ulje', 15, '1,5 kašika'], ['soja', 15, '1 kašika']] },
+    { t: 'Ručak', n: 'Piletina sa pirinčem i povrćem iz tiganja', q: 'piletina sa povrćem iz voka pirinač', p: 'Pirinač skuvaj (može za 2 dana odjednom). Piletinu iseci na kockice, prži na ulju 6–7 min, dodaj smrznuto povrće još 5 min, na kraju soja sos. Gotovo za 20 min.', i: [['piletina', 250, 'sirovo'], ['pirinac', 60, 'sirovo'], ['povrce', 200], ['ulje', 15, '1,5 kašika'], ['soja', 15, '1 kašika']] },
     { t: 'Užina', n: 'Skyr sa šumskim voćem', p: 'Smrznuto voće ostavi 10 min da se otopi ili ga zagrej 1 min u mikrotalasnoj.', i: [['skyr', 200], ['maline', 100], ['orasi', 15, '3–4 polutke']] },
-    { t: 'Večera', n: 'Burito sa junetinom i pasuljem', p: 'Meso prži 8 min (so, biber, aleva, kim ili začin za tako). Dodaj ocedjen pasulj na 2 min. Na tortilju stavi meso, paradajz, salatu i pavlaku, pa uvij.', i: [['tortilja', 60, '1 velika'], ['junece', 150], ['pasulj', 60], ['paradajz', 80], ['pavlaka', 30, '1 kašika'], ['salata', 30]] },
+    { t: 'Večera', n: 'Burito sa junetinom i pasuljem', q: 'burito sa mlevenim mesom i pasuljem', p: 'Meso prži 8 min (so, biber, aleva, kim ili začin za tako). Dodaj ocedjen pasulj na 2 min. Na tortilju stavi meso, paradajz, salatu i pavlaku, pa uvij.', i: [['tortilja', 60, '1 velika'], ['junece', 150], ['pasulj', 60], ['paradajz', 80], ['pavlaka', 30, '1 kašika'], ['salata', 30]] },
   ] },
   { name: 'Dan 2', meals: [
     { t: 'Doručak', n: 'Omlet sa kačkavaljem i hlebom', p: 'Jaja i belanca umuti, so, na ulje u tiganj, pa gore narendaj kačkavalj. 5 minuta.', i: [['jaje', 165, '3 jajeta'], ['belance', 100], ['kackavalj', 20], ['ulje', 5, '1 kašičica'], ['hleb', 70, '2 tanke kriške'], ['paradajz', 100]] },
@@ -212,7 +212,7 @@ const MENU = [
     { t: 'Večera', n: 'Svinjski file sa grilovanim povrćem', p: 'File iseci na medaljone, so i biber, grill tiganj 3–4 min po strani. Povrće na kolutove u isti tiganj.', i: [['svinjskifile', 200], ['tikvica', 200], ['paprika', 100], ['ulje', 15], ['hleb', 60]] },
   ] },
   { name: 'Dan 5', meals: [
-    { t: 'Doručak', n: 'Proteinske palačinke od ovsa', p: 'Ovas, belanca, jaje i pola banane izblendaj. Peci male palačinke na suvom teflonu. Preliv: skyr, ostatak banane, kikiriki puter.', i: [['ovas', 60], ['belance', 150], ['jaje', 55, '1 jaje'], ['banana', 100], ['skyr', 100, 'preliv'], ['kikiriki', 15, 'preliv']] },
+    { t: 'Doručak', n: 'Proteinske palačinke od ovsa', q: 'proteinske palačinke ovsene pahuljice belanca', p: 'Ovas, belanca, jaje i pola banane izblendaj. Peci male palačinke na suvom teflonu. Preliv: skyr, ostatak banane, kikiriki puter.', i: [['ovas', 60], ['belance', 150], ['jaje', 55, '1 jaje'], ['banana', 100], ['skyr', 100, 'preliv'], ['kikiriki', 15, 'preliv']] },
     { t: 'Užina', n: 'Kuvana jaja i povrće', p: 'Jaja skuvana unapred.', i: [['jaje', 110, '2 jajeta'], ['krastavac', 100], ['paprika', 80]] },
     { t: 'Ručak', n: 'Testenina bolonjeze', p: 'Luk i meso prži 8 min, dodaj pelat, so, biber, origano, kuvaj 15 min. Testenina po uputstvu. Gore kačkavalj.', i: [['testenina', 100], ['junece', 150], ['pelat', 200], ['luk', 50], ['ulje', 10], ['kackavalj', 15, 'narendan']] },
     { t: 'Užina', n: 'Cottage sir sa voćem', p: 'Bez kuvanja.', i: [['cottage', 200], ['maline', 80]] },
